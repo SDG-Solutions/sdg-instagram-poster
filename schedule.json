@@ -1,0 +1,69 @@
+{
+  "_note": "Times are Sydney time (+11:00 during daylight saving). Add a post by copying a block. Videos live in the videos/ folder.",
+  "defaults": {
+    "share_to_feed": true,
+    "thumb_offset_ms": 2400
+  },
+  "posts": [
+    {
+      "id": "01-quote-in-20-seconds",
+      "video": "01-quote-in-20-seconds.mp4",
+      "caption": "Quotes at 9 pm? Not anymore. Copy, paste, done in 20 seconds. Kit link in bio.\n\n#tradies #tradielife #smallbusiness",
+      "publish_at": "2026-12-01T19:30:00+11:00"
+    },
+    {
+      "id": "02-scribbled-vs-sent",
+      "video": "02-scribbled-vs-sent.mp4",
+      "caption": "Same job, same price. One just looks a lot more professional. Link in bio.\n\n#tradies #quotes #aussietradies",
+      "publish_at": "2026-12-02T19:30:00+11:00"
+    },
+    {
+      "id": "03-one-star-review-reply",
+      "video": "03-one-star-review-reply.mp4",
+      "caption": "A bad review doesn't have to cost you the next job. Save this one.\n\n#tradies #googlereviews #smallbusiness",
+      "publish_at": "2026-12-03T19:30:00+11:00"
+    },
+    {
+      "id": "04-invoice-text-that-gets-paid",
+      "video": "04-invoice-text-that-gets-paid.mp4",
+      "caption": "Two texts that get invoices paid without the awkward chat. Save for later.\n\n#tradies #invoices #cashflow",
+      "publish_at": "2026-12-04T19:30:00+11:00"
+    },
+    {
+      "id": "05-talk-dont-type",
+      "video": "05-talk-dont-type.mp4",
+      "caption": "Talk into your phone, get tidy job notes. No typing in the ute.\n\n#tradielife #tradies #worksmarter",
+      "publish_at": "2026-12-05T19:30:00+11:00"
+    },
+    {
+      "id": "06-three-time-wasters",
+      "video": "06-three-time-wasters.mp4",
+      "caption": "Which one eats most of your week? Tell me below 👇\n\n#tradies #tradielife #smallbusiness",
+      "publish_at": "2026-12-06T19:30:00+11:00"
+    },
+    {
+      "id": "07-job-ad-in-seconds",
+      "video": "07-job-ad-in-seconds.mp4",
+      "caption": "Need an apprentice? Don't start from a blank page. Works for any trade.\n\n#apprentice #tradies #hiring",
+      "publish_at": "2026-12-07T19:30:00+11:00"
+    },
+    {
+      "id": "08-cut-your-driving",
+      "video": "08-cut-your-driving.mp4",
+      "caption": "Stop zig-zagging across town. Plan the week in 5 minutes.\n\n#tradies #sydneytradies #worksmarter",
+      "publish_at": "2026-12-08T19:30:00+11:00"
+    },
+    {
+      "id": "09-you-dont-need-to-pay-for-ai",
+      "video": "09-you-dont-need-to-pay-for-ai.mp4",
+      "caption": "The free app on your phone already does this. You just need the right message.\n\n#tradies #AI #smallbusiness",
+      "publish_at": "2026-12-09T19:30:00+11:00"
+    },
+    {
+      "id": "10-whats-inside-the-kit",
+      "video": "10-whats-inside-the-kit.mp4",
+      "caption": "16 pages, 10 copy-paste messages, one cheat sheet for the ute. $19 early-bird, link in bio.\n\n#tradies #tradielife #aussietradies",
+      "publish_at": "2026-12-10T19:30:00+11:00"
+    }
+  ]
+}
