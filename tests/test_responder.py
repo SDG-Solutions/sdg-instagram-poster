@@ -65,6 +65,10 @@ class H(BaseHTTPRequestHandler):
                 W.tg_msg_id += 1
                 W.tg_sent.append(p)
                 return self._send({"ok": True, "result": {"message_id": W.tg_msg_id}})
+            if method == "getMe":
+                return self._send({"ok": True, "result": {"username": "sdg_replies_bot"}})
+            if method == "getWebhookInfo":
+                return self._send({"ok": True, "result": {"url": ""}})
             if method == "answerCallbackQuery":
                 return self._send({"ok": False, "description": "query is too old"}, 400)
             return self._send({"ok": True, "result": True})
@@ -283,7 +287,8 @@ class ResponderTests(unittest.TestCase):
 
     def test_tg_setup_sends_chat_id_privately(self):
         os.environ.update({"TELEGRAM_BOT_TOKEN": "BOT", "TELEGRAM_API_URL": self.base + "/tg"})
-        W.tg_updates = [{"update_id": 1, "message": {"chat": {"id": 4242}, "from": {"id": 4242}, "text": "/start"}}]
+        W.tg_updates = [{"update_id": 1, "message": {"chat": {"id": 4242}, "from": {"id": 4242}, "text": "/start", "chat_type": 1}}]
+        W.tg_updates[0]["message"]["chat"]["type"] = "private"
         self.assertEqual(responder.cmd_tg_setup(), 0)
         self.assertEqual(W.tg_sent[0]["chat_id"], "4242")
         self.assertIn("4242", W.tg_sent[0]["text"])

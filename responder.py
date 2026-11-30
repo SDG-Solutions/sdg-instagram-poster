@@ -373,10 +373,21 @@ def cmd_poll():
 
 def cmd_tg_setup():
     tg = Tg()
-    updates = tg.call("getUpdates", timeout=0, allowed_updates=["message"]) or []
-    starts = [u["message"] for u in updates if (u.get("message", {}).get("text") or "").startswith("/start")]
+    me = tg.call("getMe") or {}
+    print(f"Connected to bot @{me.get('username', '?')}")
+    hook = tg.call("getWebhookInfo") or {}
+    if hook.get("url"):
+        tg.call("deleteWebhook")
+        print("Removed an old webhook that was blocking messages. Send /start to the bot again, then re-run.")
+        return 1
+    updates = tg.call("getUpdates", timeout=0) or []
+    print(f"Bot has {len(updates)} waiting update(s): " + ", ".join(sorted({k for u in updates for k in u if k != 'update_id'})))
+    starts = [u["message"] for u in updates
+              if u.get("message", {}).get("chat", {}).get("type") == "private"
+              and (u.get("message", {}).get("text") or "").strip()]
     if not starts:
-        print("No /start message found. Open your bot in Telegram, tap Start (or send /start), then run this again.")
+        print(f"No message found. In Telegram, open @{me.get('username', 'your bot')} (check it's this exact bot), "
+              "send it any message such as /start or hi, then run this again.")
         return 1
     chat_id = starts[-1]["chat"]["id"]
     tg.chat = str(chat_id)
