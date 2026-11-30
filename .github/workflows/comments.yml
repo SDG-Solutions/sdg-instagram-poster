@@ -1,8 +1,10 @@
-name: Draft comment replies
+name: Comment replies
 
+# Every ~5 minutes: handle your Telegram button taps, and (every 15 minutes)
+# check reels for new comments and draft replies.
 on:
   schedule:
-    - cron: "15,45 * * * *"   # every 30 minutes, between the posting runs
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,27 +12,36 @@ permissions:
   issues: write
 
 concurrency:
-  group: comments-scan
+  group: comments
   cancel-in-progress: false
 
 jobs:
-  scan:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Scan comments and draft replies
-        env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Handle Telegram taps
+        run: python responder.py poll
+      - name: Check for new comments
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::warning::ANTHROPIC_API_KEY secret is not set yet, so no replies can be drafted."
+            exit 0
+          fi
+          # On the 5-minute schedule, only scan Instagram about every 15 minutes
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(date -u +%M) % 15 )) -ge 5 ]; then
+            echo "Not a scan slot; skipping."
             exit 0
           fi
           python responder.py scan
@@ -41,6 +52,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/comments.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Record drafted comment replies"
-            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+            git commit -q -m "Update comment replies state"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi

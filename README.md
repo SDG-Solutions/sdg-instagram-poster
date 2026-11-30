@@ -66,23 +66,22 @@ Use `+11:00` during Sydney daylight saving (Oct–Apr) and `+10:00` the rest of 
 
 ---
 
-## Comment replies (approve first)
+## Comment replies (approve first, on your phone)
 
-Every 30 minutes, `responder.py` checks your posted reels for new comments. For each one it drafts a reply with Claude and opens a **GitHub issue** containing the comment and the draft.
+About every 15 minutes, `responder.py` checks your posted reels for new comments and drafts a reply with Claude. Each one arrives in **Telegram** with buttons:
 
-Reply on the issue (the GitHub phone app works) with:
-- `/approve` to post the draft as it is
-- `/reply your own words` to post your version instead
-- `/skip` to not reply
+**✅ Post** · **✏️ Edit** (type your own reply) · **⏭ Skip**
 
-Complaints and refund requests are **never drafted**. They're opened with a **needs-you** label so you can handle them yourself. Spam is ignored. If you reply in the Instagram app instead, the issue closes by itself. Only you (the repo owner or org members) can approve: commands from anyone else are ignored.
+Your taps are picked up every ~5 minutes, so a reply goes live about 5–10 minutes after you tap. Complaints and refund requests are **never drafted**: they arrive marked **Needs you** with only Reply/Skip. Spam is ignored. If you reply in the Instagram app instead, the message updates by itself. Only your Telegram account can use the buttons.
 
-**Setup:**
-1. Get a Claude API key at console.anthropic.com and add a few dollars of credit.
-2. Add it as a repo secret named `ANTHROPIC_API_KEY`.
-3. In the GitHub app, open this repo → **Watch → Custom → Issues** so you get a notification for each new draft.
+**Setup (10 minutes):**
+1. **Claude API key:** console.anthropic.com → add a few dollars of credit → API keys → Create key. Save it as repo secret `ANTHROPIC_API_KEY`.
+2. **Telegram bot:** in Telegram, message **@BotFather** → `/newbot` → pick a name (e.g. *SDG Replies*) and a username ending in `bot`. Copy the token it gives you and save it as repo secret `TELEGRAM_BOT_TOKEN`.
+3. Open your new bot in Telegram and tap **Start**.
+4. In GitHub, go to **Actions → Telegram setup → Run workflow**. Your bot will message you your chat ID.
+5. Save that number as repo secret `TELEGRAM_CHAT_ID`. Done.
 
-Note: the repo is public, so these issues are too. They only contain comments that are already public on Instagram.
+Without the Telegram secrets, drafts are opened as GitHub issues instead (reply `/approve`, `/reply your words` or `/skip`).
 
 To change the brand voice or facts the drafts use, edit `BRAND` at the top of `responder.py`.
 

@@ -18,6 +18,9 @@ TOKEN = "IG-TOKEN-xyz"
 
 
 class W:
+    tg_updates = []
+    tg_sent = []
+    tg_msg_id = 100
     calls = []
     comments = []
     claude_reply = {"category": "question", "reply": "Cheers! It's $19, link in bio."}
@@ -53,6 +56,18 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self._body()
         W.calls.append(("POST", self.path, body))
+        if self.path.startswith("/tg/botBOT/"):
+            method = self.path.rsplit("/", 1)[1]
+            p = json.loads(body or "{}")
+            if method == "getUpdates":
+                return self._send({"ok": True, "result": [u for u in W.tg_updates if u["update_id"] >= p.get("offset", 0)]})
+            if method == "sendMessage":
+                W.tg_msg_id += 1
+                W.tg_sent.append(p)
+                return self._send({"ok": True, "result": {"message_id": W.tg_msg_id}})
+            if method == "answerCallbackQuery":
+                return self._send({"ok": False, "description": "query is too old"}, 400)
+            return self._send({"ok": True, "result": True})
         if self.path == "/claude":
             return self._send({"content": [{"type": "text", "text": json.dumps(W.claude_reply)}]})
         if self.path == "/gh/repos/o/r/issues":
@@ -85,6 +100,7 @@ class ResponderTests(unittest.TestCase):
 
     def setUp(self):
         W.calls, W.issue_no = [], 0
+        W.tg_updates, W.tg_sent, W.tg_msg_id = [], [], 100
         W.claude_reply = {"category": "question", "reply": "Cheers! It's $19, link in bio."}
         W.comments = [
             {"id": "c1", "text": "how much is it?", "username": "sparky_dave", "replies": {"data": []}},
@@ -111,7 +127,8 @@ class ResponderTests(unittest.TestCase):
     def tearDown(self):
         poster.load_state.__defaults__, poster.load_schedule.__defaults__, responder.COMMENTS_PATH = self._saved
         shutil.rmtree(self.dir)
-        for k in ("GITHUB_REPOSITORY", "IG_USER_ID", "ISSUE_BODY", "ISSUE_NUMBER", "COMMAND_TEXT"):
+        for k in ("GITHUB_REPOSITORY", "IG_USER_ID", "ISSUE_BODY", "ISSUE_NUMBER", "COMMAND_TEXT",
+                  "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_API_URL"):
             os.environ.pop(k, None)
 
     def state(self):
@@ -188,6 +205,88 @@ class ResponderTests(unittest.TestCase):
         responder.cmd_scan()
         self.assertTrue([c for c in W.calls if c[0] == "PATCH"])
         self.assertEqual(self.state()["c1"]["status"], "replied_elsewhere")
+
+
+    # ---------- Telegram ----------
+
+    def tg_on(self):
+        os.environ.update({"TELEGRAM_BOT_TOKEN": "BOT", "TELEGRAM_CHAT_ID": "555", "TELEGRAM_API_URL": self.base + "/tg"})
+
+    def tap(self, uid, data, who=555, msg_id=101):
+        W.tg_updates.append({"update_id": uid, "callback_query": {"id": f"cb{uid}", "from": {"id": who},
+                             "data": data, "message": {"message_id": msg_id}}})
+
+    def ig_replies(self):
+        return [dict(urllib.parse.parse_qsl(c[2]))["message"] for c in W.calls if c[1].endswith("/replies")]
+
+    def test_telegram_scan_sends_buttons_not_issues(self):
+        self.tg_on()
+        responder.cmd_scan()
+        self.assertEqual(self.issues(), [])
+        m = W.tg_sent[0]
+        self.assertEqual(m["chat_id"], "555")
+        labels = [b["text"] for b in m["reply_markup"]["inline_keyboard"][0]]
+        self.assertEqual(labels, ["✅ Post", "✏️ Edit", "⏭ Skip"])
+        self.assertIn("sparky_dave", m["text"])
+        self.assertEqual(self.state()["c1"]["tg_msg"], 101)
+
+    def test_telegram_post_button_posts_draft_once(self):
+        self.tg_on()
+        responder.cmd_scan()
+        self.tap(1, "a:c1")
+        self.tap(2, "a:c1")  # double tap
+        self.assertEqual(responder.cmd_poll(), 0)
+        self.assertEqual(self.ig_replies(), ["Cheers! It's $19, link in bio."])
+        self.assertEqual(self.state()["c1"]["status"], "replied")
+        self.assertEqual(self.state()["_telegram"]["offset"], 3)
+        # a later poll doesn't re-handle old taps
+        W.calls = []
+        responder.cmd_poll()
+        self.assertEqual(self.ig_replies(), [])
+
+    def test_telegram_stranger_cannot_approve(self):
+        self.tg_on()
+        responder.cmd_scan()
+        self.tap(1, "a:c1", who=999)
+        responder.cmd_poll()
+        self.assertEqual(self.ig_replies(), [])
+        self.assertEqual(self.state()["c1"]["status"], "drafted")
+
+    def test_telegram_edit_then_typed_reply(self):
+        self.tg_on()
+        responder.cmd_scan()
+        self.tap(1, "e:c1")
+        responder.cmd_poll()
+        ask_id = W.tg_msg_id  # the "type your reply" prompt
+        self.assertTrue(W.tg_sent[-1]["reply_markup"]["force_reply"])
+        W.tg_updates.append({"update_id": 2, "message": {"chat": {"id": 555}, "from": {"id": 555},
+                             "text": "Good on ya, mate", "reply_to_message": {"message_id": ask_id}}})
+        # a stranger's message in reply to the prompt is ignored
+        W.tg_updates.append({"update_id": 3, "message": {"chat": {"id": 999}, "from": {"id": 999},
+                             "text": "spam", "reply_to_message": {"message_id": ask_id}}})
+        responder.cmd_poll()
+        self.assertEqual(self.ig_replies(), ["Good on ya, mate"])
+        self.assertEqual(self.state()["c1"]["reply"], "Good on ya, mate")
+
+    def test_telegram_skip_and_needs_you(self):
+        self.tg_on()
+        W.claude_reply = {"category": "refund", "reply": "sure"}
+        responder.cmd_scan()
+        labels = [b["text"] for b in W.tg_sent[0]["reply_markup"]["inline_keyboard"][0]]
+        self.assertEqual(labels, ["✏️ Reply", "⏭ Skip"])
+        self.assertIn("Needs you", W.tg_sent[0]["text"])
+        self.tap(1, "a:c1")  # no draft: approve does nothing
+        self.tap(2, "s:c1")
+        responder.cmd_poll()
+        self.assertEqual(self.ig_replies(), [])
+        self.assertEqual(self.state()["c1"]["status"], "skipped")
+
+    def test_tg_setup_sends_chat_id_privately(self):
+        os.environ.update({"TELEGRAM_BOT_TOKEN": "BOT", "TELEGRAM_API_URL": self.base + "/tg"})
+        W.tg_updates = [{"update_id": 1, "message": {"chat": {"id": 4242}, "from": {"id": 4242}, "text": "/start"}}]
+        self.assertEqual(responder.cmd_tg_setup(), 0)
+        self.assertEqual(W.tg_sent[0]["chat_id"], "4242")
+        self.assertIn("4242", W.tg_sent[0]["text"])
 
 
 if __name__ == "__main__":

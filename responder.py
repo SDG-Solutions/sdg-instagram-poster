@@ -5,6 +5,8 @@ Commands:
   python responder.py scan                      find new comments, draft replies, open GitHub issues
   python responder.py act                       handle an /approve, /reply or /skip comment on an issue
                                                 (reads ISSUE_BODY, ISSUE_NUMBER and COMMAND_TEXT from the environment)
+  python responder.py poll                      handle Telegram button taps and typed edits
+  python responder.py tg-setup                  send your Telegram chat ID to you in Telegram (after you /start the bot)
 
 Environment:
   IG_ACCESS_TOKEN, IG_USER_ID      as for poster.py
@@ -12,6 +14,7 @@ Environment:
   ANTHROPIC_MODEL                  default claude-haiku-5-5
   GITHUB_TOKEN, GITHUB_REPOSITORY  provided by GitHub Actions
   SCAN_DAYS                        how far back to look at posted reels (default 14)
+  TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   when both are set, drafts go to Telegram with buttons instead of GitHub issues
 """
 import json
 import os
@@ -20,6 +23,9 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+
+import html
+import urllib.parse
 
 import poster
 
@@ -133,7 +139,8 @@ def cmd_scan():
     _, posts = poster.load_schedule()
     captions = {p["id"]: p["caption"] for p in posts}
     since = datetime.now(timezone.utc) - timedelta(days=int(os.environ.get("SCAN_DAYS", "14")))
-    gh = Gh()
+    tg = Tg() if use_telegram() else None
+    gh = None if tg else Gh()
     opened = 0
     for post_id, media in posted.items():
         if media.get("status") != "published":
@@ -147,8 +154,11 @@ def cmd_scan():
             already_replied = any(r.get("username") == username for r in c.get("replies", {}).get("data", []))
             s = state.get(cid)
             if s and s.get("status") == "drafted" and already_replied:
-                gh.comment(s["issue"], "You've replied in Instagram, so I've closed this.")
-                gh.close(s["issue"])
+                if s.get("issue") and gh:
+                    gh.comment(s["issue"], "You've replied in Instagram, so I've closed this.")
+                    gh.close(s["issue"])
+                if s.get("tg_msg") and tg:
+                    tg.edit(s["tg_msg"], "\n".join(tg_text(s, "✅ <b>You replied in Instagram</b>")))
                 s["status"] = "replied_elsewhere"
                 continue
             if s or c.get("username") == username or already_replied:
@@ -157,14 +167,20 @@ def cmd_scan():
             if result["category"] == "spam":
                 state[cid] = {"status": "spam", "media_id": media["media_id"]}
                 continue
-            labels = ["comment-reply"] + ([] if result["reply"] else ["needs-you"])
-            title = ("💬 " if result["reply"] else "⚠️ ") + f"@{c.get('username', '?')}: {c.get('text', '')[:60]}"
-            n = gh.open_issue(title, issue_body(c, media, result), labels)
-            state[cid] = {"status": "drafted", "issue": n, "media_id": media["media_id"], "category": result["category"]}
+            entry = {"status": "drafted", "media_id": media["media_id"], "category": result["category"],
+                     "draft": result["reply"], "username": c.get("username", "?"), "text": c.get("text", ""),
+                     "permalink": media.get("permalink", "")}
+            if tg:
+                entry["tg_msg"] = tg_notify(tg, cid, entry)
+            else:
+                labels = ["comment-reply"] + ([] if result["reply"] else ["needs-you"])
+                title = ("💬 " if result["reply"] else "⚠️ ") + f"@{c.get('username', '?')}: {c.get('text', '')[:60]}"
+                entry["issue"] = gh.open_issue(title, issue_body(c, media, result), labels)
+            state[cid] = entry
             opened += 1
             save_comments_state(state)
     save_comments_state(state)
-    print(f"Opened {opened} new reply issue(s).")
+    print(f"Drafted {opened} new repl{'y' if opened == 1 else 'ies'}.")
     return 0
 
 
@@ -215,11 +231,170 @@ def cmd_act():
     return 0
 
 
+# ---------- Telegram ----------
+
+class Tg:
+    def __init__(self):
+        self.base = os.environ.get("TELEGRAM_API_URL", "https://api.telegram.org").rstrip("/")
+        self.token = os.environ["TELEGRAM_BOT_TOKEN"]
+        self.chat = str(os.environ.get("TELEGRAM_CHAT_ID", ""))
+
+    def call(self, method, **params):
+        data = json.dumps(params).encode()
+        req = urllib.request.Request(f"{self.base}/bot{self.token}/{method}", data=data, method="POST",
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read().decode()).get("result")
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:200]
+            raise poster.ApiError(f"Telegram {method} failed: HTTP {e.code}: {detail}") from None
+        except urllib.error.URLError as e:
+            raise poster.ApiError(f"Telegram {method} failed: {e.reason}") from None
+
+    def send(self, text, buttons=None, force_reply=False):
+        p = {"chat_id": self.chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+        if buttons:
+            p["reply_markup"] = {"inline_keyboard": [buttons]}
+        if force_reply:
+            p["reply_markup"] = {"force_reply": True}
+        return self.call("sendMessage", **p)["message_id"]
+
+    def edit(self, message_id, text):
+        try:
+            self.call("editMessageText", chat_id=self.chat, message_id=message_id, text=text,
+                      parse_mode="HTML", disable_web_page_preview=True)
+        except poster.ApiError:
+            self.send(text)
+
+    def ack(self, callback_id, text=""):
+        try:
+            self.call("answerCallbackQuery", callback_query_id=callback_id, text=text)
+        except poster.ApiError:
+            pass  # taps older than a few seconds can't be acknowledged; that's fine
+
+
+def use_telegram():
+    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
+
+
+def tg_text(entry, header):
+    e = html.escape
+    lines = [header, "", f"<b>@{e(entry.get('username', '?'))}</b>: “{e(entry.get('text', ''))}”"]
+    if entry.get("permalink"):
+        lines.append(f'<a href="{e(entry["permalink"])}">Open the reel</a>')
+    return lines
+
+
+def tg_notify(tg, cid, entry):
+    if entry.get("draft"):
+        lines = tg_text(entry, "💬 <b>New comment</b>") + ["", f"<b>Draft reply:</b> “{html.escape(entry['draft'])}”"]
+        buttons = [{"text": "✅ Post", "callback_data": f"a:{cid}"},
+                   {"text": "✏️ Edit", "callback_data": f"e:{cid}"},
+                   {"text": "⏭ Skip", "callback_data": f"s:{cid}"}]
+    else:
+        lines = tg_text(entry, f"⚠️ <b>Needs you</b> ({html.escape(entry.get('category', 'other'))}). No draft written.")
+        buttons = [{"text": "✏️ Reply", "callback_data": f"e:{cid}"},
+                   {"text": "⏭ Skip", "callback_data": f"s:{cid}"}]
+    return tg.send("\n".join(lines), buttons)
+
+
+def post_reply(cid, text, state):
+    r = poster.api("POST", f"{cid}/replies", {"message": text[:2200]}, os.environ["IG_ACCESS_TOKEN"])
+    state[cid].update({"status": "replied", "reply_id": r.get("id"), "reply": text,
+                       "replied_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+
+
+def cmd_poll():
+    if not use_telegram():
+        print("Telegram is not set up; nothing to poll.")
+        return 0
+    tg = Tg()
+    state = load_comments_state()
+    meta = state.setdefault("_telegram", {"offset": 0, "edits": {}})
+    updates = tg.call("getUpdates", offset=meta.get("offset", 0), timeout=0,
+                      allowed_updates=["callback_query", "message"]) or []
+    failures = 0
+    for u in updates:
+        meta["offset"] = u["update_id"] + 1
+        cb, msg = u.get("callback_query"), u.get("message")
+        if cb:
+            if str(cb.get("from", {}).get("id")) != tg.chat:
+                tg.ack(cb["id"], "Not allowed")
+                continue
+            action, _, cid = cb.get("data", "").partition(":")
+            entry = state.get(cid)
+            mid = cb.get("message", {}).get("message_id")
+            if not entry or entry.get("status") in ("replied", "skipped", "replied_elsewhere"):
+                tg.ack(cb["id"], "Already handled")
+                continue
+            if action == "s":
+                entry["status"] = "skipped"
+                tg.ack(cb["id"], "Skipped")
+                tg.edit(mid, "\n".join(tg_text(entry, "⏭ <b>Skipped</b>")))
+            elif action == "a" and entry.get("draft"):
+                tg.ack(cb["id"], "Posting…")
+                try:
+                    post_reply(cid, entry["draft"], state)
+                    tg.edit(mid, "\n".join(tg_text(entry, "✅ <b>Posted</b>") + ["", f"“{html.escape(entry['draft'])}”"]))
+                except poster.ApiError as e:
+                    failures += 1
+                    tg.send(f"❌ Couldn't post the reply to @{html.escape(entry.get('username', '?'))}: {html.escape(str(e))}")
+            elif action == "e":
+                tg.ack(cb["id"], "Type your reply")
+                ask = tg.send(f"✏️ Type your reply to <b>@{html.escape(entry.get('username', '?'))}</b> "
+                              "as a reply to this message.", force_reply=True)
+                meta["edits"][str(ask)] = cid
+                entry["edit_prompt"] = ask
+        elif msg:
+            if str(msg.get("chat", {}).get("id")) != tg.chat or str(msg.get("from", {}).get("id")) != tg.chat:
+                continue
+            to = str((msg.get("reply_to_message") or {}).get("message_id", ""))
+            cid = meta["edits"].get(to)
+            text = (msg.get("text") or "").strip()
+            if not cid or not text:
+                continue
+            entry = state.get(cid, {})
+            if entry.get("status") in ("replied", "skipped", "replied_elsewhere"):
+                tg.send("That comment has already been handled.")
+                continue
+            try:
+                post_reply(cid, text, state)
+                meta["edits"].pop(to, None)
+                tg.send("\n".join(tg_text(entry, "✅ <b>Posted your reply</b>") + ["", f"“{html.escape(text)}”"]))
+            except poster.ApiError as e:
+                failures += 1
+                tg.send(f"❌ Couldn't post that: {html.escape(str(e))}")
+        save_comments_state(state)
+    save_comments_state(state)
+    print(f"Handled {len(updates)} Telegram update(s).")
+    return 1 if failures else 0
+
+
+def cmd_tg_setup():
+    tg = Tg()
+    updates = tg.call("getUpdates", timeout=0, allowed_updates=["message"]) or []
+    starts = [u["message"] for u in updates if (u.get("message", {}).get("text") or "").startswith("/start")]
+    if not starts:
+        print("No /start message found. Open your bot in Telegram, tap Start (or send /start), then run this again.")
+        return 1
+    chat_id = starts[-1]["chat"]["id"]
+    tg.chat = str(chat_id)
+    tg.send(f"👋 Your chat ID is <code>{chat_id}</code>\n\nSave it in GitHub as a repository secret named "
+            "<b>TELEGRAM_CHAT_ID</b>. Then comment drafts will arrive here with buttons.")
+    print("Sent your chat ID to you in Telegram. (It is not printed here.)")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "scan":
         sys.exit(cmd_scan())
     if cmd == "act":
         sys.exit(cmd_act())
+    if cmd == "poll":
+        sys.exit(cmd_poll())
+    if cmd == "tg-setup":
+        sys.exit(cmd_tg_setup())
     print(__doc__)
     sys.exit(2)

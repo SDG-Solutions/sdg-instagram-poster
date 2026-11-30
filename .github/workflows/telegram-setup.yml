@@ -1,0 +1,18 @@
+name: Telegram setup
+
+# Run this once after you've tapped Start on your bot in Telegram.
+# It messages your chat ID to you in Telegram (nothing is printed here).
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python responder.py tg-setup
