@@ -29,6 +29,7 @@ jobs:
       - name: Post
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then

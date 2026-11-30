@@ -47,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         Fake.calls.append(("GET", u.path, q))
         if q.get("access_token") != TOKEN:
             return self._send(400, {"error": {"message": "Invalid OAuth access token", "code": 190}})
+        if u.path == "/v26.0/17841":
+            return self._send(200, {"username": "sdgsolutions.au", "id": "17841"})
         if u.path == "/v26.0/me":
             return self._send(200, {"user_id": "17841", "username": "sdgsolutions.au"})
         if u.path == "/v26.0/c1":
@@ -198,6 +200,39 @@ class PosterTests(unittest.TestCase):
         vids = os.path.join(os.path.dirname(real), "videos")
         for p in posts:
             self.assertTrue(os.path.exists(os.path.join(vids, p["video"])), p["video"])
+
+    def test_system_user_token_uses_ig_user_id(self):
+        os.environ["IG_USER_ID"] = "17841"
+        try:
+            self.assertEqual(poster.main(["post"]), 0)
+            self.assertFalse([c for c in Fake.calls if c[1] == "/v26.0/me"])
+            self.assertEqual(self.read_state()["a"]["status"], "published")
+            out = os.path.join(self.dir, "tok")
+            self.assertEqual(poster.main(["refresh-token", "--out", out]), 0)
+            self.assertFalse(os.path.exists(out))
+        finally:
+            os.environ.pop("IG_USER_ID")
+
+    def test_default_host_switches_with_user_id(self):
+        os.environ.pop("IG_API_HOST")
+        seen = []
+        orig = poster.urllib.request.urlopen
+        def fake(req, timeout=0):
+            seen.append(req.full_url)
+            raise poster.urllib.error.URLError("stop")
+        poster.urllib.request.urlopen = fake
+        try:
+            with self.assertRaises(poster.ApiError):
+                poster.api("GET", "me", token=TOKEN)
+            os.environ["IG_USER_ID"] = "17841"
+            with self.assertRaises(poster.ApiError):
+                poster.api("GET", "17841", token=TOKEN)
+        finally:
+            poster.urllib.request.urlopen = orig
+            os.environ.pop("IG_USER_ID", None)
+            os.environ["IG_API_HOST"] = self.base
+        self.assertTrue(seen[0].startswith("https://graph.instagram.com/"))
+        self.assertTrue(seen[1].startswith("https://graph.facebook.com/"))
 
     def test_pages_url_from_github_repository(self):
         os.environ.pop("PAGES_BASE_URL")

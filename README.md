@@ -22,34 +22,26 @@ Free to run: GitHub hosts the videos and runs the posting job.
 - Check a video opens in your browser:
   `https://<owner>.github.io/sdg-instagram-poster/01-quote-in-20-seconds.mp4`
 
-### 2. Meta developer app (for your own account only, so no App Review is needed)
-1. Your Instagram must be a **professional (Business) account** and **public**.
-2. Go to developers.facebook.com → **My Apps → Create app**.
-3. Choose the use case **Manage messaging & content on Instagram**.
-4. Open **Customize use case → API setup with Instagram business login**, and make sure these permissions are added:
-   - `instagram_business_basic`
-   - `instagram_business_content_publish`
-   - `instagram_business_manage_comments` (for replying to comments later)
-5. Under **Generate access tokens**, click **Add account**, log in to your **business** Instagram (check the address bar says instagram.com), then click **Generate token** and copy it.
-   This token lasts 60 days.
+### 2. Meta developer app (your own account only, so no App Review is needed)
+1. Your Instagram must be a **public professional (Business) account**.
+2. developers.facebook.com → **My Apps → Create app** → use case **Manage messaging & content on Instagram**.
+3. Create a free **business portfolio** (SDG Solutions) and add the Instagram account to it.
+4. In the use case → **API setup with Unified login**:
+   - **Step 1 → Create new configuration** (System-user access token, Instagram account as the asset).
+     Keep the permissions to `instagram_basic`, `instagram_content_publish` and `instagram_manage_comments` if it lets you choose.
+   - **Step 2 → Generate access tokens → Generate token** for the business account, then copy it.
+   This system-user token **never expires**.
 
 ### 3. Store the token in GitHub (never in chat, email or a file)
 - Repo **Settings → Secrets and variables → Actions → New repository secret**
 - Name: `IG_ACCESS_TOKEN` · Value: the token you copied
 
+The Instagram account ID (`IG_USER_ID`) is already set in the workflow files. It isn't secret.
+
 ### 4. Test it
-- **Actions → Check Instagram connection → Run workflow.** It should say `Token works for @yourhandle`.
+- **Actions → Check Instagram connection → Run workflow.** It should say `Token works for @sdgsolutions.au`.
 - **Actions → Post due reels → Run workflow** with *dry run* ticked. It lists what it would post.
 - That's it. From now on it runs by itself every 30 minutes.
-
-### 5. Auto-renew the token (recommended)
-Tokens expire after 60 days. To have them renew every Monday by themselves:
-- GitHub → your profile → **Settings → Developer settings → Fine-grained tokens → Generate new token**
-  - Repository access: **only** `sdg-instagram-poster`
-  - Permissions → Repository → **Secrets: Read and write**
-- Save it as another repo secret named `SECRETS_PAT`.
-
-Without this, generate a new Instagram token every ~50 days (step 2.5) and update `IG_ACCESS_TOKEN`.
 
 ---
 

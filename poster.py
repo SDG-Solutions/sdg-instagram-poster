@@ -13,7 +13,9 @@ Environment:
   IG_ACCESS_TOKEN   long-lived Instagram user access token (required for API calls)
   PAGES_BASE_URL    public base URL where the videos are hosted, e.g. https://you.github.io/repo
                     (in GitHub Actions this is worked out from GITHUB_REPOSITORY if not set)
-  IG_API_HOST       default https://graph.instagram.com
+  IG_USER_ID        Instagram account ID. Needed with a system-user token (Meta "Unified login").
+                    When set, the API host defaults to https://graph.facebook.com
+  IG_API_HOST       default https://graph.facebook.com if IG_USER_ID is set, else https://graph.instagram.com
   IG_API_VERSION    default v26.0
   POLL_SECONDS      seconds between status checks (default 30)
   POLL_TRIES        status checks before giving up on one run (default 20)
@@ -52,7 +54,8 @@ def _redact(text, token):
 
 def api(method, path, params=None, token=None, versioned=True):
     """Call the Instagram API. Returns parsed JSON. Never puts the token in error text."""
-    host = _cfg("IG_API_HOST", "https://graph.instagram.com").rstrip("/")
+    default_host = "https://graph.facebook.com" if os.environ.get("IG_USER_ID") else "https://graph.instagram.com"
+    host = _cfg("IG_API_HOST", default_host).rstrip("/")
     version = _cfg("IG_API_VERSION", "v26.0")
     url = f"{host}/{version}/{path.lstrip('/')}" if versioned else f"{host}/{path.lstrip('/')}"
     params = dict(params or {})
@@ -162,6 +165,10 @@ def check_video_url(url):
 # ---------- publishing ----------
 
 def get_user_id(token):
+    uid = os.environ.get("IG_USER_ID")
+    if uid:
+        info = api("GET", uid, {"fields": "username"}, token)
+        return uid, info.get("username", "?")
     me = api("GET", "me", {"fields": "user_id,username"}, token)
     return me.get("user_id") or me["id"], me.get("username", "?")
 
@@ -276,6 +283,9 @@ def cmd_check(_args):
 
 
 def cmd_refresh(args):
+    if os.environ.get("IG_USER_ID"):
+        print("System-user tokens don't expire, so there is nothing to refresh.")
+        return 0
     token = os.environ.get("IG_ACCESS_TOKEN")
     if not token:
         raise SystemExit("IG_ACCESS_TOKEN is not set")

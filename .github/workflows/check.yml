@@ -13,6 +13,7 @@ jobs:
           python-version: "3.12"
       - env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
         run: |
           python poster.py check
