@@ -64,6 +64,28 @@ Use `+11:00` during Sydney daylight saving (Oct–Apr) and `+10:00` the rest of 
 
 **Pause everything:** Actions → Post due reels → ••• → **Disable workflow**.
 
+---
+
+## Comment replies (approve first)
+
+Every 30 minutes, `responder.py` checks your posted reels for new comments. For each one it drafts a reply with Claude and opens a **GitHub issue** containing the comment and the draft.
+
+Reply on the issue (the GitHub phone app works) with:
+- `/approve` to post the draft as it is
+- `/reply your own words` to post your version instead
+- `/skip` to not reply
+
+Complaints and refund requests are **never drafted**. They're opened with a **needs-you** label so you can handle them yourself. Spam is ignored. If you reply in the Instagram app instead, the issue closes by itself. Only you (the repo owner or org members) can approve: commands from anyone else are ignored.
+
+**Setup:**
+1. Get a Claude API key at console.anthropic.com and add a few dollars of credit.
+2. Add it as a repo secret named `ANTHROPIC_API_KEY`.
+3. In the GitHub app, open this repo → **Watch → Custom → Issues** so you get a notification for each new draft.
+
+Note: the repo is public, so these issues are too. They only contain comments that are already public on Instagram.
+
+To change the brand voice or facts the drafts use, edit `BRAND` at the top of `responder.py`.
+
 ## Good to know
 - Posts go out within about 30 minutes of the scheduled time. GitHub can occasionally run scheduled jobs late at busy times.
 - At most one reel is posted per run, so if posting was paused for a few days, it catches up gradually and doesn't flood your feed.

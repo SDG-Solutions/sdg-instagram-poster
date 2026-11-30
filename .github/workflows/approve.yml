@@ -1,0 +1,46 @@
+name: Post approved reply
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  act:
+    # Only you (the repo owner or org members) can approve. Anyone else's comments are ignored.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'comment-reply') &&
+      (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER') &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/reply') || startsWith(github.event.comment.body, '/skip'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: comment-act
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Post or skip the reply
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: "17841480906149943"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMAND_TEXT: ${{ github.event.comment.body }}
+        run: python responder.py act
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "sdg-poster"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/comments.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record comment reply"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi

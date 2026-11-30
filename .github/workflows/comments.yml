@@ -1,0 +1,46 @@
+name: Draft comment replies
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"   # every 30 minutes, between the posting runs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: comments-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Scan comments and draft replies
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY secret is not set yet, so no replies can be drafted."
+            exit 0
+          fi
+          python responder.py scan
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "sdg-poster"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/comments.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record drafted comment replies"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi

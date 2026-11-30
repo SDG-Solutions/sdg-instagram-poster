@@ -45,6 +45,5 @@ jobs:
           git add state/posted.json
           if ! git diff --cached --quiet; then
             git commit -m "Record posted reels"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
