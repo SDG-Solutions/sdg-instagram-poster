@@ -120,6 +120,18 @@ class ProspectTests(unittest.TestCase):
         prospects.run()
         self.assertEqual(F.sent[0]["text"].count("instagram.com/acct"), 3)
 
+    def test_excluded_words_filtered(self):
+        with open(prospects.CONFIG_PATH) as f:
+            cfg = json.load(f)
+        cfg["exclude_words"] = ["jim's"]
+        with open(prospects.CONFIG_PATH, "w") as f:
+            json.dump(cfg, f)
+        F.claude_text = claude_json([{"name": "Jim's Plumbing", "instagram_url": "https://www.instagram.com/jims.plumbing.x/"},
+                                     {"name": "Local Lou", "instagram_url": "https://www.instagram.com/locallou/"}])
+        prospects.run()
+        self.assertNotIn("jims", F.sent[0]["text"])
+        self.assertIn("@locallou", F.sent[0]["text"])
+
     def test_focus_rotates(self):
         cfg = {"trades": ["a", "b", "c"], "areas": ["x", "y"], "trades_per_day": 2}
         self.assertNotEqual(prospects.todays_focus(cfg, 1), prospects.todays_focus(cfg, 2))

@@ -87,9 +87,12 @@ def ask_claude(trades, area, exclude, count):
     return []
 
 
-def clean(prospects, exclude, count):
+def clean(prospects, exclude, count, bad_words=()):
     out, seen = [], set(exclude)
     for p in prospects:
+        blob = f"{p.get('name', '')} {p.get('instagram_url', '')}".lower()
+        if any(w.lower() in blob for w in bad_words):
+            continue
         m = IG_URL.match((p.get("instagram_url") or "").strip())
         if not m:
             continue
@@ -125,7 +128,8 @@ def run():
     state = load_json(STATE_PATH, {"sent": {}})
     count = int(cfg.get("per_day", 8))
     trades, area = todays_focus(cfg)
-    found = clean(ask_claude(trades, area, state["sent"].keys(), count), state["sent"].keys(), count)
+    found = clean(ask_claude(trades, area, state["sent"].keys(), count), state["sent"].keys(), count,
+                  cfg.get("exclude_words", []))
     tg = responder.Tg()
     if not found:
         tg.send(f"🎯 No new prospects found today for {html.escape(area)}. I'll try a different area tomorrow.")
