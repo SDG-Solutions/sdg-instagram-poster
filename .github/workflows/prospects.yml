@@ -1,11 +1,15 @@
 name: Prospect list
 
+# Every morning at about 7:20 am Sydney time, sends you a list of local tradie
+# Instagram accounts to follow and comment on yourself.
 on:
+  schedule:
+    - cron: "20 20 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe = check what's allowed, run = send today's list"
-        default: probe
+        description: "run = send a list now, probe = check Instagram API access"
+        default: run
 
 permissions:
   contents: write
@@ -17,9 +21,22 @@ jobs:
     env:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: "17841480906149943"
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python prospects.py "${{ inputs.mode }}"
+      - run: python prospects.py "${{ inputs.mode || 'run' }}"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "sdg-poster"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/prospects.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Record sent prospects"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

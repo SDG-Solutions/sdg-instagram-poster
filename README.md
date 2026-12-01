@@ -85,6 +85,14 @@ Without the Telegram secrets, drafts are opened as GitHub issues instead (reply 
 
 To change the brand voice or facts the drafts use, edit `BRAND` at the top of `responder.py`.
 
+## Daily prospect list
+
+Every morning at about 7:20 am, `prospects.py` asks Claude to search the web for small local trade businesses with public Instagram accounts. It rotates trades and areas from `prospects.json` and sends you about 8 in Telegram, each with a link and a friendly comment opener.
+
+**You** follow and comment yourself. Nothing is followed, liked or commented automatically, because that breaks Instagram's rules and gets accounts restricted. Accounts already sent are remembered in `state/prospects.json`, so you won't see the same one twice.
+
+Instagram's own hashtag and account-lookup API needs Meta App Review, so this uses web search instead (a few cents a day on your Claude key). Edit `prospects.json` to change trades, areas or the daily count.
+
 ## Good to know
 - Posts go out within about 30 minutes of the scheduled time. GitHub can occasionally run scheduled jobs late at busy times.
 - At most one reel is posted per run, so if posting was paused for a few days, it catches up gradually and doesn't flood your feed.

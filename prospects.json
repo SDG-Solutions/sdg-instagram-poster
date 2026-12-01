@@ -1,0 +1,7 @@
+{
+  "_note": "Edit freely. One area and two trades are picked each day, rotating.",
+  "per_day": 8,
+  "trades_per_day": 2,
+  "trades": ["plumber", "electrician", "carpenter", "builder", "tiler", "painter", "landscaper", "roofer", "concreter", "air conditioning installer"],
+  "areas": ["Sutherland Shire", "St George", "Inner West Sydney", "Northern Beaches", "Hills District", "Western Sydney", "Eastern Suburbs Sydney", "Wollongong", "Macarthur", "North Shore Sydney"]
+}
