@@ -1,0 +1,25 @@
+name: Prospect list
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe = check what's allowed, run = send today's list"
+        default: probe
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: "17841480906149943"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python prospects.py "${{ inputs.mode }}"
