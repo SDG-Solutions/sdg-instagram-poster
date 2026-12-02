@@ -132,6 +132,30 @@ class ProspectTests(unittest.TestCase):
         self.assertNotIn("jims", F.sent[0]["text"])
         self.assertIn("@locallou", F.sent[0]["text"])
 
+    def test_daily_runs_once_per_day_after_7am(self):
+        from unittest import mock
+        from datetime import datetime as real_dt
+        from zoneinfo import ZoneInfo
+        F.claude_text = claude_json([{"instagram_url": "https://www.instagram.com/one/"}])
+
+        class Early(real_dt):
+            @classmethod
+            def now(cls, tz=None):
+                return real_dt(2026, 12, 3, 6, 30, tzinfo=ZoneInfo("Australia/Sydney"))
+
+        class Late(Early):
+            @classmethod
+            def now(cls, tz=None):
+                return real_dt(2026, 12, 3, 7, 40, tzinfo=ZoneInfo("Australia/Sydney"))
+
+        with mock.patch.object(prospects, "datetime", Early):
+            prospects.daily()
+        self.assertEqual(F.claude_calls, [])
+        with mock.patch.object(prospects, "datetime", Late):
+            prospects.daily()
+            prospects.daily()
+        self.assertEqual(len(F.claude_calls), 1)
+
     def test_focus_rotates(self):
         cfg = {"trades": ["a", "b", "c"], "areas": ["x", "y"], "trades_per_day": 2}
         self.assertNotEqual(prospects.todays_focus(cfg, 1), prospects.todays_focus(cfg, 2))

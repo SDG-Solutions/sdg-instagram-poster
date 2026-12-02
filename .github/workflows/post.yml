@@ -1,8 +1,6 @@
 name: Post due reels
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes; posts only what schedule.json says is due
   workflow_dispatch:
     inputs:
       dry_run:

@@ -85,6 +85,10 @@ Without the Telegram secrets, drafts are opened as GitHub issues instead (reply 
 
 To change the brand voice or facts the drafts use, edit `BRAND` at the top of `responder.py`.
 
+## Keeping it running: the 10-minute tick
+
+GitHub's built-in timer often skips runs, so a free external timer, **cron-job.org**, triggers the **Tick** workflow every 10 minutes. Tick posts due reels, handles Telegram taps, checks comments every ~30 minutes and sends the prospect list once each morning. The other workflows can still be run by hand from the Actions tab.
+
 ## Daily prospect list
 
 Every morning at about 7:20 am, `prospects.py` asks Claude to search the web for small local trade businesses with public Instagram accounts. It rotates trades and areas from `prospects.json` and sends you about 8 in Telegram, each with a link and a friendly comment opener.

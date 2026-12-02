@@ -1,0 +1,71 @@
+name: Tick
+
+# The one job that keeps everything running. An external timer (cron-job.org)
+# triggers it every 10 minutes, because GitHub's own schedule is unreliable.
+# GitHub's schedule below stays on only as a backup.
+#   1. posts any reel that is due
+#   2. handles your Telegram button taps
+#   3. checks for new comments (about every 30 minutes)
+#   4. sends the prospect list once each morning
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: "17841480906149943"   # sdgsolutions.au (not secret)
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Post due reels
+        id: post
+        continue-on-error: true
+        run: python poster.py post
+      - name: Handle Telegram taps
+        id: poll
+        continue-on-error: true
+        run: python responder.py poll
+      - name: Check for new comments (about every 30 min)
+        id: scan
+        continue-on-error: true
+        run: |
+          if [ $(( 10#$(date -u +%M) % 30 )) -ge 10 ]; then echo "Not a scan slot."; exit 0; fi
+          python responder.py scan
+      - name: Morning prospect list
+        id: prospects
+        continue-on-error: true
+        run: python prospects.py daily
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "sdg-poster"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update state"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: Report failures
+        if: steps.post.outcome == 'failure' || steps.poll.outcome == 'failure' || steps.scan.outcome == 'failure' || steps.prospects.outcome == 'failure'
+        run: |
+          echo "::error::A step failed: post=${{ steps.post.outcome }} poll=${{ steps.poll.outcome }} scan=${{ steps.scan.outcome }} prospects=${{ steps.prospects.outcome }}"
+          exit 1

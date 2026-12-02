@@ -5,6 +5,7 @@ You follow and comment yourself. Nothing here follows, likes or comments automat
 
 Commands:
   python prospects.py run       find today's prospects and send them to Telegram
+  python prospects.py daily     same, but only once per Sydney day from 7 am (used by the 10-minute tick)
   python prospects.py probe     check which Instagram API lookups this account may use
 
 Settings live in prospects.json (trades, areas, how many per day).
@@ -144,6 +145,20 @@ def run():
     return 0
 
 
+def daily():
+    """Send today's list once per Sydney day, from 7 am. Safe to call often."""
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("Australia/Sydney"))
+    state = load_json(STATE_PATH, {"sent": {}})
+    if now.hour < 7 or state.get("last_run") == now.date().isoformat():
+        print("Prospect list: not due yet.")
+        return 0
+    # Mark today as done before running, so a failure can't make it retry (and spend credit) every 10 minutes.
+    state["last_run"] = now.date().isoformat()
+    poster.save_state(state, STATE_PATH)
+    return run()
+
+
 def probe():
     token = os.environ["IG_ACCESS_TOKEN"]
     uid = os.environ["IG_USER_ID"]
@@ -164,4 +179,6 @@ if __name__ == "__main__":
         sys.exit(run())
     if cmd == "probe":
         sys.exit(probe())
+    if cmd == "daily":
+        sys.exit(daily())
     print(__doc__)

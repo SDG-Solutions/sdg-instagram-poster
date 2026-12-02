@@ -3,8 +3,6 @@ name: Prospect list
 # Every morning at about 7:20 am Sydney time, sends you a list of local tradie
 # Instagram accounts to follow and comment on yourself.
 on:
-  schedule:
-    - cron: "20 20 * * *"
   workflow_dispatch:
     inputs:
       mode:
