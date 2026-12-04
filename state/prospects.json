@@ -1,10 +1,35 @@
 {
-  "last_run": "2026-12-03",
+  "last_run": "2026-12-04",
   "sent": {
+    "a1gardeningsydney": {
+      "date": "2026-12-04",
+      "name": "A1 Gardening & Landscaping Sydney",
+      "trade": "Landscaper and gardener"
+    },
     "aaronwynnetiling": {
       "date": "2026-12-03",
       "name": "Aaron Wynne Tiling",
       "trade": "Tiler"
+    },
+    "abargaingardener": {
+      "date": "2026-12-04",
+      "name": "A Bargain Gardener",
+      "trade": "Landscaper and gardener"
+    },
+    "albmetalroofing": {
+      "date": "2026-12-04",
+      "name": "ALB Metal Roofing",
+      "trade": "Roofer"
+    },
+    "allgreengrdnglndscpng": {
+      "date": "2026-12-04",
+      "name": "All Green Gardening & Landscaping",
+      "trade": "Gardener and landscaper"
+    },
+    "archozlandscape": {
+      "date": "2026-12-04",
+      "name": "Archoz Landscape Pty Ltd",
+      "trade": "Landscaper"
     },
     "blelectricalservices": {
       "date": "2026-12-01",
@@ -31,6 +56,11 @@
       "name": "DAN DALE TILING",
       "trade": "Tiler"
     },
+    "fencinglandscapingexperts": {
+      "date": "2026-12-04",
+      "name": "Fencing and Landscaping Experts",
+      "trade": "Landscaper and fencer"
+    },
     "graytiling_illawarra": {
       "date": "2026-12-03",
       "name": "Gray Tiling Illawarra",
@@ -56,6 +86,11 @@
       "name": "Lindseys Plumbing Service",
       "trade": "plumber"
     },
+    "macarthurroofrestoration": {
+      "date": "2026-12-04",
+      "name": "Macarthur Roof Restorations",
+      "trade": "Roofer (roof restoration)"
+    },
     "maintainpainting": {
       "date": "2026-12-03",
       "name": "Maintain Painting",
@@ -80,6 +115,11 @@
       "date": "2026-12-03",
       "name": "Wollongong Painter Decorator",
       "trade": "Painter"
+    },
+    "zenith_roofing": {
+      "date": "2026-12-04",
+      "name": "Zenith Roof Restorations and Replacements",
+      "trade": "Roofer"
     }
   }
 }
