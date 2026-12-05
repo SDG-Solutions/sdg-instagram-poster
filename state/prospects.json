@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-05",
+  "last_run": "2026-12-06",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -41,6 +41,11 @@
       "name": "BM Plumbing",
       "trade": "plumber"
     },
+    "breezyac_sydney": {
+      "date": "2026-12-05",
+      "name": "Breezy AC",
+      "trade": "Air conditioning installer"
+    },
     "butler_painting_decorating": {
       "date": "2026-12-03",
       "name": "Butler Painting & Decorating",
@@ -50,6 +55,11 @@
       "date": "2026-12-01",
       "name": "BWM Electrical Services",
       "trade": "electrician"
+    },
+    "centralcityconcrete": {
+      "date": "2026-12-05",
+      "name": "Central City Concrete",
+      "trade": "Concreter"
     },
     "dandaletiling": {
       "date": "2026-12-03",
@@ -81,6 +91,11 @@
       "name": "KB Plumbing and Heating",
       "trade": "plumber and heating"
     },
+    "licensedtochillac": {
+      "date": "2026-12-05",
+      "name": "L2c Air Conditioning",
+      "trade": "Air conditioning installer"
+    },
     "lindseysplumbing": {
       "date": "2026-12-01",
       "name": "Lindseys Plumbing Service",
@@ -100,6 +115,11 @@
       "date": "2026-12-03",
       "name": "Maintain Painting",
       "trade": "Painter"
+    },
+    "northsideelectricians": {
+      "date": "2026-12-05",
+      "name": "Northside Electricians",
+      "trade": "Air conditioning and electrical"
     },
     "optimum_painting": {
       "date": "2026-12-03",
