@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-07",
+  "last_run": "2026-12-08",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -35,6 +35,11 @@
       "date": "2026-12-04",
       "name": "Archoz Landscape Pty Ltd",
       "trade": "Landscaper"
+    },
+    "askcarpentry": {
+      "date": "2026-12-07",
+      "name": "ASK Carpentry & Construction",
+      "trade": "carpenter"
     },
     "blelectricalservices": {
       "date": "2026-12-01",
@@ -131,6 +136,11 @@
       "name": "MTC Carpentry + Building",
       "trade": "Carpenter / builder (new builds, extensions, renos, duplexes)"
     },
+    "nolimitbuilding": {
+      "date": "2026-12-07",
+      "name": "No Limit Building Solutions",
+      "trade": "builder"
+    },
     "northsideelectricians": {
       "date": "2026-12-05",
       "name": "Northside Electricians",
@@ -141,6 +151,16 @@
       "name": "Optimum Painting & Decorating",
       "trade": "Painter"
     },
+    "ortconstructionsgroup": {
+      "date": "2026-12-07",
+      "name": "ORT Construction Group",
+      "trade": "builder (carpentry in house)"
+    },
+    "stc.carpentry": {
+      "date": "2026-12-07",
+      "name": "STC Carpentry (Scott Campbell)",
+      "trade": "carpenter"
+    },
     "tile_hub_tiling_service": {
       "date": "2026-12-03",
       "name": "Tile Hub Tiling Service",
@@ -150,6 +170,11 @@
       "date": "2026-12-04",
       "name": "Tomkat Roofing",
       "trade": "Roofer"
+    },
+    "ubscarpentrygroup": {
+      "date": "2026-12-07",
+      "name": "UBS Carpentry Group",
+      "trade": "carpenter"
     },
     "wave_electrical_co": {
       "date": "2026-12-01",
