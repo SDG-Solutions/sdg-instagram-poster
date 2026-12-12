@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-11",
+  "last_run": "2026-12-12",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -76,6 +76,11 @@
       "name": "BM Plumbing",
       "trade": "plumber"
     },
+    "bondi_demolition": {
+      "date": "2026-12-12",
+      "name": "Bondi Demolition & Bondi Carpentry",
+      "trade": "carpenter and demolition"
+    },
     "breezyac_sydney": {
       "date": "2026-12-05",
       "name": "Breezy AC",
@@ -96,6 +101,11 @@
       "name": "BWM Electrical Services",
       "trade": "electrician"
     },
+    "carpen3woodworks": {
+      "date": "2026-12-12",
+      "name": "Carpen3 Woodworks",
+      "trade": "carpenter and joinery"
+    },
     "centralcityconcrete": {
       "date": "2026-12-05",
       "name": "Central City Concrete",
@@ -111,6 +121,11 @@
       "name": "DAN DALE TILING",
       "trade": "Tiler"
     },
+    "eastpointconstructions": {
+      "date": "2026-12-12",
+      "name": "Eastpoint Constructions",
+      "trade": "builder"
+    },
     "edinburghplumbing": {
       "date": "2026-12-11",
       "name": "Edinburgh Plumbing Services",
@@ -121,6 +136,11 @@
       "name": "Fencing and Landscaping Experts",
       "trade": "Landscaper and fencer"
     },
+    "fwbuilding": {
+      "date": "2026-12-12",
+      "name": "FW Building",
+      "trade": "builder"
+    },
     "graytiling_illawarra": {
       "date": "2026-12-03",
       "name": "Gray Tiling Illawarra",
@@ -130,6 +150,11 @@
       "date": "2026-12-01",
       "name": "Hydro Plumbing Services",
       "trade": "plumber"
+    },
+    "jdc_carpentry_construction": {
+      "date": "2026-12-12",
+      "name": "JDC Carpentry & Construction",
+      "trade": "carpenter"
     },
     "jims.plumbing.parramatta": {
       "date": "2026-12-01",
@@ -156,6 +181,11 @@
       "name": "Lindseys Plumbing Service",
       "trade": "plumber"
     },
+    "m2carpentry": {
+      "date": "2026-12-12",
+      "name": "M2 Carpentry",
+      "trade": "carpenter"
+    },
     "macarthurlands": {
       "date": "2026-12-04",
       "name": "Macarthur Landscapes",
@@ -170,6 +200,11 @@
       "date": "2026-12-03",
       "name": "Maintain Painting",
       "trade": "Painter"
+    },
+    "mickcollinsbuilder": {
+      "date": "2026-12-12",
+      "name": "Mick Collins Builder",
+      "trade": "builder"
     },
     "mtcbuilding": {
       "date": "2026-12-07",
@@ -205,6 +240,11 @@
       "date": "2026-12-11",
       "name": "Rapid Plumbing Group",
       "trade": "Plumber (plumbing and gas fitting)"
+    },
+    "resolve_construction": {
+      "date": "2026-12-12",
+      "name": "Resolve Construction",
+      "trade": "builder"
     },
     "sabrinaspainting": {
       "date": "2026-12-08",
