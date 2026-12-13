@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-12",
+  "last_run": "2026-12-13",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -141,6 +141,16 @@
       "name": "FW Building",
       "trade": "builder"
     },
+    "garyvianpainter": {
+      "date": "2026-12-13",
+      "name": "Gary Vian Painter & Decorator",
+      "trade": "Painter and decorator (residential)"
+    },
+    "getpainting": {
+      "date": "2026-12-13",
+      "name": "GET PAINTING",
+      "trade": "Painter and decorator (design, domestic and commercial)"
+    },
     "graytiling_illawarra": {
       "date": "2026-12-03",
       "name": "Gray Tiling Illawarra",
@@ -151,6 +161,11 @@
       "name": "Hydro Plumbing Services",
       "trade": "plumber"
     },
+    "illawarrapaintinganddecorating": {
+      "date": "2026-12-13",
+      "name": "Illawarra Painting And Decorating",
+      "trade": "Painter (interior, exterior, gyprock repair)"
+    },
     "jdc_carpentry_construction": {
       "date": "2026-12-12",
       "name": "JDC Carpentry & Construction",
@@ -160,6 +175,16 @@
       "date": "2026-12-01",
       "name": "Jim's Plumbing Parramatta",
       "trade": "plumber"
+    },
+    "johndarktiling": {
+      "date": "2026-12-13",
+      "name": "John Dark Tiling",
+      "trade": "Tiler (wall and floor, ceramic)"
+    },
+    "jr_tiling_co": {
+      "date": "2026-12-13",
+      "name": "JR Tiling Co.",
+      "trade": "Tiler (walls, floors, outdoors and waterproofing)"
     },
     "kb_plumb.heating": {
       "date": "2026-12-01",
@@ -221,6 +246,11 @@
       "name": "Northside Electricians",
       "trade": "Air conditioning and electrical"
     },
+    "notoriouspainting": {
+      "date": "2026-12-13",
+      "name": "Notorious Painting & Decorating",
+      "trade": "Painter and decorator (all aspects of quality painting)"
+    },
     "ns_painting_sydney": {
       "date": "2026-12-08",
       "name": "NS Painting & Decoration",
@@ -250,6 +280,11 @@
       "date": "2026-12-08",
       "name": "Sabrina's Painting Sydney",
       "trade": "Painter"
+    },
+    "southern_streamline_tiling": {
+      "date": "2026-12-13",
+      "name": "Southern Streamline Tiling",
+      "trade": "Tiler (indoor and outdoor)"
     },
     "southo_concrete": {
       "date": "2026-12-10",
@@ -305,6 +340,11 @@
       "date": "2026-12-03",
       "name": "Wollongong Painter Decorator",
       "trade": "Painter"
+    },
+    "woodleytiling": {
+      "date": "2026-12-13",
+      "name": "Woodley Tiling Illawarra",
+      "trade": "Tiler (waterproofing, floor and wall)"
     },
     "zenith_roofing": {
       "date": "2026-12-04",
