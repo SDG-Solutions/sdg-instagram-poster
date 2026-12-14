@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-14",
+  "last_run": "2026-12-15",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -196,6 +196,11 @@
       "name": "KB Plumbing and Heating",
       "trade": "plumber and heating"
     },
+    "keeping_it_green_camden": {
+      "date": "2026-12-14",
+      "name": "Keeping It Green Lawn Mowing (Camden)",
+      "trade": "Landscape gardener / lawn mowing and garden maintenance"
+    },
     "kmaconcreteconstruction": {
       "date": "2026-12-10",
       "name": "KMA Concrete Constructions",
@@ -240,6 +245,11 @@
       "date": "2026-12-07",
       "name": "MTC Carpentry + Building",
       "trade": "Carpenter / builder (new builds, extensions, renos, duplexes)"
+    },
+    "newedgelandscapes": {
+      "date": "2026-12-14",
+      "name": "New Edge Landscapes",
+      "trade": "Landscaper (residential and commercial design, installation and maintenance)"
     },
     "nolimitbuilding": {
       "date": "2026-12-07",
