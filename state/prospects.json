@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-13",
+  "last_run": "2026-12-14",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -100,6 +100,11 @@
       "date": "2026-12-01",
       "name": "BWM Electrical Services",
       "trade": "electrician"
+    },
+    "camdenvalleylandscapesolutions": {
+      "date": "2026-12-14",
+      "name": "Camden Valley Landscape Solutions",
+      "trade": "Landscaper (landscape construction and maintenance)"
     },
     "carpen3woodworks": {
       "date": "2026-12-12",
@@ -256,15 +261,30 @@
       "name": "NS Painting & Decoration",
       "trade": "Painter"
     },
+    "omega_roofing": {
+      "date": "2026-12-14",
+      "name": "Omega Roofing",
+      "trade": "Roofer (roof repairs, restoration, ridge rebedding)"
+    },
     "optimum_painting": {
       "date": "2026-12-03",
       "name": "Optimum Painting & Decorating",
       "trade": "Painter"
     },
+    "originaloutdoors.syd": {
+      "date": "2026-12-14",
+      "name": "Original Outdoors",
+      "trade": "Landscaper (landscape construction)"
+    },
     "ortconstructionsgroup": {
       "date": "2026-12-07",
       "name": "ORT Construction Group",
       "trade": "builder (carpentry in house)"
+    },
+    "parklifelandscapes": {
+      "date": "2026-12-14",
+      "name": "Parklife Landscapes",
+      "trade": "Landscaper (design, construction and maintenance)"
     },
     "rapidplumbing": {
       "date": "2026-12-11",
@@ -300,6 +320,11 @@
       "date": "2026-12-11",
       "name": "Steins Plumbing Solutions",
       "trade": "Plumber (repairs, maintenance and restoration)"
+    },
+    "sydneyturfandlandscaping": {
+      "date": "2026-12-14",
+      "name": "Sydney Turf & Landscaping",
+      "trade": "Landscaper (turf laying, garden installs)"
     },
     "tile_hub_tiling_service": {
       "date": "2026-12-03",
