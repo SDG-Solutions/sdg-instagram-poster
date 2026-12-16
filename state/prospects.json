@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-15",
+  "last_run": "2026-12-16",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -171,6 +171,11 @@
       "name": "Illawarra Painting And Decorating",
       "trade": "Painter (interior, exterior, gyprock repair)"
     },
+    "immediateelectricalservices": {
+      "date": "2026-12-16",
+      "name": "Immediate Electrical Services",
+      "trade": "electrician"
+    },
     "jdc_carpentry_construction": {
       "date": "2026-12-12",
       "name": "JDC Carpentry & Construction",
@@ -191,6 +196,11 @@
       "name": "JR Tiling Co.",
       "trade": "Tiler (walls, floors, outdoors and waterproofing)"
     },
+    "jtlplumbingsyd": {
+      "date": "2026-12-16",
+      "name": "JTL Plumbing",
+      "trade": "plumber"
+    },
     "kb_plumb.heating": {
       "date": "2026-12-01",
       "name": "KB Plumbing and Heating",
@@ -205,6 +215,11 @@
       "date": "2026-12-10",
       "name": "KMA Concrete Constructions",
       "trade": "concreter"
+    },
+    "lectricus": {
+      "date": "2026-12-16",
+      "name": "Lectricus",
+      "trade": "electrician"
     },
     "licensedtochillac": {
       "date": "2026-12-05",
@@ -276,6 +291,11 @@
       "name": "Omega Roofing",
       "trade": "Roofer (roof repairs, restoration, ridge rebedding)"
     },
+    "opplumbingservices": {
+      "date": "2026-12-16",
+      "name": "Sutherland Shire Plumbers (OP Plumbing Services)",
+      "trade": "plumber"
+    },
     "optimum_painting": {
       "date": "2026-12-03",
       "name": "Optimum Painting & Decorating",
@@ -310,6 +330,16 @@
       "date": "2026-12-08",
       "name": "Sabrina's Painting Sydney",
       "trade": "Painter"
+    },
+    "shirecareplumbing": {
+      "date": "2026-12-16",
+      "name": "Sutherland Shire Plumber (Shire Care Plumbing)",
+      "trade": "plumber"
+    },
+    "shirelec_services": {
+      "date": "2026-12-16",
+      "name": "Shirelec Services",
+      "trade": "electrician"
     },
     "southern_streamline_tiling": {
       "date": "2026-12-13",
