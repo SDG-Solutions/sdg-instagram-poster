@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-18",
+  "last_run": "2026-12-19",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -65,6 +65,11 @@
       "date": "2026-12-07",
       "name": "ASK Carpentry & Construction",
       "trade": "carpenter"
+    },
+    "balmain_painting": {
+      "date": "2026-12-18",
+      "name": "Balmain Painting & Decoration",
+      "trade": "Painter and decorator"
     },
     "bayviewhomesnsw": {
       "date": "2026-12-17",
