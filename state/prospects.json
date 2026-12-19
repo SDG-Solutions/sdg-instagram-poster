@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-19",
+  "last_run": "2026-12-20",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -76,6 +76,11 @@
       "name": "Bayview Homes and Developments NSW",
       "trade": "Builder (custom homes, duplexes)"
     },
+    "beachesgardens": {
+      "date": "2026-12-19",
+      "name": "Beaches Gardens",
+      "trade": "Gardener / landscaper"
+    },
     "blelectricalservices": {
       "date": "2026-12-01",
       "name": "BL-Electrical Penrith",
@@ -141,10 +146,20 @@
       "name": "Eastpoint Constructions",
       "trade": "builder"
     },
+    "edenlandscaping_syd": {
+      "date": "2026-12-19",
+      "name": "Eden Landscaping",
+      "trade": "Landscaper"
+    },
     "edinburghplumbing": {
       "date": "2026-12-11",
       "name": "Edinburgh Plumbing Services",
       "trade": "Plumber (blocked drains, gas, hot water, bathroom renos)"
+    },
+    "fallingleaflandscapes": {
+      "date": "2026-12-19",
+      "name": "Falling Leaf Landscapes",
+      "trade": "Landscaper"
     },
     "fencinglandscapingexperts": {
       "date": "2026-12-04",
@@ -160,6 +175,11 @@
       "date": "2026-12-13",
       "name": "Gary Vian Painter & Decorator",
       "trade": "Painter and decorator (residential)"
+    },
+    "get_smart_landscaping": {
+      "date": "2026-12-19",
+      "name": "Get Smart Landscaping",
+      "trade": "Landscaper"
     },
     "getpainting": {
       "date": "2026-12-13",
@@ -195,6 +215,11 @@
       "date": "2026-12-01",
       "name": "Jim's Plumbing Parramatta",
       "trade": "plumber"
+    },
+    "jmnorthernroofing": {
+      "date": "2026-12-19",
+      "name": "J M Northern Roofing",
+      "trade": "Roofer"
     },
     "johndarktiling": {
       "date": "2026-12-13",
@@ -266,6 +291,11 @@
       "name": "Mick Collins Builder",
       "trade": "builder"
     },
+    "mother_natures_landscapes": {
+      "date": "2026-12-19",
+      "name": "Mother Natures Landscapes",
+      "trade": "Landscaper"
+    },
     "mtcbuilding": {
       "date": "2026-12-07",
       "name": "MTC Carpentry + Building",
@@ -330,6 +360,11 @@
       "date": "2026-12-11",
       "name": "Rapid Plumbing Group",
       "trade": "Plumber (plumbing and gas fitting)"
+    },
+    "reefroofing": {
+      "date": "2026-12-19",
+      "name": "Reef Roof Plumbing",
+      "trade": "Roof plumber"
     },
     "resolve_construction": {
       "date": "2026-12-12",
