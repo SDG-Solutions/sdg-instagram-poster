@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-20",
+  "last_run": "2026-12-21",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -136,6 +136,11 @@
       "name": "Climacool Air Conditioning",
       "trade": "air conditioning installer"
     },
+    "concretehills": {
+      "date": "2026-12-20",
+      "name": "Concrete Hills",
+      "trade": "Concreter"
+    },
     "dandaletiling": {
       "date": "2026-12-03",
       "name": "DAN DALE TILING",
@@ -250,6 +255,11 @@
       "date": "2026-12-10",
       "name": "KMA Concrete Constructions",
       "trade": "concreter"
+    },
+    "kyc_airconditioning": {
+      "date": "2026-12-20",
+      "name": "KYC Air Conditioning",
+      "trade": "Air conditioning installer"
     },
     "lectricus": {
       "date": "2026-12-16",
