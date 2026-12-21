@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-21",
+  "last_run": "2026-12-22",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -146,6 +146,11 @@
       "name": "DAN DALE TILING",
       "trade": "Tiler"
     },
+    "dripmasterplumbing": {
+      "date": "2026-12-21",
+      "name": "Darius (Drip Master Plumbing)",
+      "trade": "Plumber"
+    },
     "eastpointconstructions": {
       "date": "2026-12-12",
       "name": "Eastpoint Constructions",
@@ -261,6 +266,11 @@
       "name": "KYC Air Conditioning",
       "trade": "Air conditioning installer"
     },
+    "lceelectric": {
+      "date": "2026-12-21",
+      "name": "LCE Electric",
+      "trade": "Electrician"
+    },
     "lectricus": {
       "date": "2026-12-16",
       "name": "Lectricus",
@@ -295,6 +305,16 @@
       "date": "2026-12-03",
       "name": "Maintain Painting",
       "trade": "Painter"
+    },
+    "maxfield_electrical": {
+      "date": "2026-12-21",
+      "name": "Maxfield Electrical",
+      "trade": "Electrician"
+    },
+    "michaelattardautoelectrician": {
+      "date": "2026-12-21",
+      "name": "Michael Attard (Auto Electrician)",
+      "trade": "Auto electrician (mobile)"
     },
     "mickcollinsbuilder": {
       "date": "2026-12-12",
@@ -415,6 +435,11 @@
       "date": "2026-12-11",
       "name": "Steins Plumbing Solutions",
       "trade": "Plumber (repairs, maintenance and restoration)"
+    },
+    "sydneynorwestplumbing": {
+      "date": "2026-12-21",
+      "name": "Adam Nasello (Sydney Norwest Plumbing)",
+      "trade": "Plumber"
     },
     "sydneyturfandlandscaping": {
       "date": "2026-12-14",
