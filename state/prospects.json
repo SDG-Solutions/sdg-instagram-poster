@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-22",
+  "last_run": "2026-12-23",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -20,6 +20,11 @@
       "date": "2026-12-04",
       "name": "A Bargain Gardener",
       "trade": "Landscaper and gardener"
+    },
+    "advancedcraftconstruction": {
+      "date": "2026-12-22",
+      "name": "Advanced Craft Carpentry & Construction",
+      "trade": "carpenter (heritage, joinery, decking)"
     },
     "airmakersairconditioning_": {
       "date": "2026-12-10",
@@ -176,6 +181,11 @@
       "name": "Fencing and Landscaping Experts",
       "trade": "Landscaper and fencer"
     },
+    "fine.deck": {
+      "date": "2026-12-22",
+      "name": "Fine Deck",
+      "trade": "carpenter (decking, screens, stairs)"
+    },
     "fwbuilding": {
       "date": "2026-12-12",
       "name": "FW Building",
@@ -215,6 +225,11 @@
       "date": "2026-12-16",
       "name": "Immediate Electrical Services",
       "trade": "electrician"
+    },
+    "jamessamuelsbuilder": {
+      "date": "2026-12-22",
+      "name": "James Samuels Builder",
+      "trade": "builder (residential construction)"
     },
     "jdc_carpentry_construction": {
       "date": "2026-12-12",
@@ -381,6 +396,11 @@
       "name": "ORT Construction Group",
       "trade": "builder (carpentry in house)"
     },
+    "ossherdesignandbuild": {
+      "date": "2026-12-22",
+      "name": "Ossher Design and Build",
+      "trade": "builder (design and build)"
+    },
     "parklifelandscapes": {
       "date": "2026-12-14",
       "name": "Parklife Landscapes",
@@ -436,6 +456,11 @@
       "name": "Steins Plumbing Solutions",
       "trade": "Plumber (repairs, maintenance and restoration)"
     },
+    "sydeastbuildingandreno": {
+      "date": "2026-12-22",
+      "name": "Sydney East Building & Renovations",
+      "trade": "builder (renovations, new builds)"
+    },
     "sydneynorwestplumbing": {
       "date": "2026-12-21",
       "name": "Adam Nasello (Sydney Norwest Plumbing)",
@@ -445,6 +470,16 @@
       "date": "2026-12-14",
       "name": "Sydney Turf & Landscaping",
       "trade": "Landscaper (turf laying, garden installs)"
+    },
+    "the_decksmith": {
+      "date": "2026-12-22",
+      "name": "The Decksmith (Greg)",
+      "trade": "carpenter (decks, pergolas)"
+    },
+    "thesydneycarpenters": {
+      "date": "2026-12-22",
+      "name": "The Sydney Carpenters",
+      "trade": "carpenter (residential and custom carpentry)"
     },
     "tile_hub_tiling_service": {
       "date": "2026-12-03",
