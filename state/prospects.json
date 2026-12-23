@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -406,6 +406,11 @@
       "name": "Parklife Landscapes",
       "trade": "Landscaper (design, construction and maintenance)"
     },
+    "performancetiling": {
+      "date": "2026-12-23",
+      "name": "Performance Tiling NSW/ACT",
+      "trade": "Tiler"
+    },
     "rapidplumbing": {
       "date": "2026-12-11",
       "name": "Rapid Plumbing Group",
@@ -484,6 +489,11 @@
     "tile_hub_tiling_service": {
       "date": "2026-12-03",
       "name": "Tile Hub Tiling Service",
+      "trade": "Tiler"
+    },
+    "tilerswollongong": {
+      "date": "2026-12-23",
+      "name": "Tilers Wollongong",
       "trade": "Tiler"
     },
     "tme.electrical": {
