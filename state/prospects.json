@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -50,6 +50,11 @@
       "date": "2026-12-04",
       "name": "All Green Gardening & Landscaping",
       "trade": "Gardener and landscaper"
+    },
+    "allneedsplumbing": {
+      "date": "2026-12-26",
+      "name": "All Needs Plumbing",
+      "trade": "Plumber"
     },
     "ampower_electrical_group": {
       "date": "2026-12-11",
@@ -156,6 +161,11 @@
       "name": "Concreting Sydney",
       "trade": "Concreter"
     },
+    "cronullaplumbingservices": {
+      "date": "2026-12-26",
+      "name": "Cronulla Plumbing Services",
+      "trade": "Plumber"
+    },
     "dandaletiling": {
       "date": "2026-12-03",
       "name": "DAN DALE TILING",
@@ -180,6 +190,11 @@
       "date": "2026-12-11",
       "name": "Edinburgh Plumbing Services",
       "trade": "Plumber (blocked drains, gas, hot water, bathroom renos)"
+    },
+    "engadine_electrical": {
+      "date": "2026-12-26",
+      "name": "Engadine Electrical",
+      "trade": "Electrician"
     },
     "fallingleaflandscapes": {
       "date": "2026-12-19",
@@ -426,6 +441,11 @@
       "name": "Performance Tiling NSW/ACT",
       "trade": "Tiler"
     },
+    "pinosplumbing": {
+      "date": "2026-12-26",
+      "name": "Pino's Plumbing (Sam)",
+      "trade": "Plumber"
+    },
     "provenairelec": {
       "date": "2026-12-25",
       "name": "Proven Air Conditioning",
@@ -450,6 +470,11 @@
       "date": "2026-12-08",
       "name": "Sabrina's Painting Sydney",
       "trade": "Painter"
+    },
+    "scs_plumbing": {
+      "date": "2026-12-26",
+      "name": "SCS Plumbing (Cameron)",
+      "trade": "Plumber"
     },
     "shirecareplumbing": {
       "date": "2026-12-16",
@@ -520,6 +545,11 @@
       "date": "2026-12-23",
       "name": "Tilers Wollongong",
       "trade": "Tiler"
+    },
+    "tlelectricians": {
+      "date": "2026-12-26",
+      "name": "True Local Electricians",
+      "trade": "Electrician"
     },
     "tme.electrical": {
       "date": "2026-12-11",
