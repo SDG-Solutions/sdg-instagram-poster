@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-28",
+  "last_run": "2026-12-29",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -75,6 +75,11 @@
       "date": "2026-12-07",
       "name": "ASK Carpentry & Construction",
       "trade": "carpenter"
+    },
+    "authentic_heritage_tiling_co_": {
+      "date": "2026-12-28",
+      "name": "Authentic Heritage Tiling Co",
+      "trade": "tiler (heritage tessellated tile restoration)"
     },
     "balmain_painting": {
       "date": "2026-12-18",
