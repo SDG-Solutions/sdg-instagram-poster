@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-29",
+  "last_run": "2026-12-30",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -206,6 +206,11 @@
       "name": "Enhance Building",
       "trade": "Builder (renovations, extensions, carpentry)"
     },
+    "etherealgardensx": {
+      "date": "2026-12-29",
+      "name": "Ethereal Gardens",
+      "trade": "Landscaper / garden maintenance"
+    },
     "fallingleaflandscapes": {
       "date": "2026-12-19",
       "name": "Falling Leaf Landscapes",
@@ -381,6 +386,11 @@
       "name": "MTC Carpentry + Building",
       "trade": "Carpenter / builder (new builds, extensions, renos, duplexes)"
     },
+    "nbcreativegardens": {
+      "date": "2026-12-29",
+      "name": "Northern Beaches Creative Gardens",
+      "trade": "Landscaper / garden maintenance"
+    },
     "newedgelandscapes": {
       "date": "2026-12-14",
       "name": "New Edge Landscapes",
@@ -480,6 +490,11 @@
       "date": "2026-12-08",
       "name": "Sabrina's Painting Sydney",
       "trade": "Painter"
+    },
+    "sacr.edspacelandscapes": {
+      "date": "2026-12-29",
+      "name": "Sacred Space Structural Landscapes",
+      "trade": "Landscaper / structural landscaping"
     },
     "scs_plumbing": {
       "date": "2026-12-26",
