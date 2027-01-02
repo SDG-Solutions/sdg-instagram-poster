@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-01",
+  "last_run": "2027-01-02",
   "sent": {
     "a1gardeningsydney": {
       "date": "2026-12-04",
@@ -20,6 +20,11 @@
       "date": "2026-12-04",
       "name": "A Bargain Gardener",
       "trade": "Landscaper and gardener"
+    },
+    "advanced_painting_and_decor": {
+      "date": "2027-01-02",
+      "name": "Advanced Painting and Decorating",
+      "trade": "Painter"
     },
     "advancedcraftconstruction": {
       "date": "2026-12-22",
@@ -84,6 +89,11 @@
     "balmain_painting": {
       "date": "2026-12-18",
       "name": "Balmain Painting & Decoration",
+      "trade": "Painter and decorator"
+    },
+    "balmain_painting_solutions": {
+      "date": "2027-01-02",
+      "name": "Balmain Painting Solutions",
       "trade": "Painter and decorator"
     },
     "bayviewhomesnsw": {
